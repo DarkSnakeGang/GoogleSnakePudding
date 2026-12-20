@@ -3,8 +3,8 @@
  * Run the SpeedrunMod alterCode chain against a vendored snake.js build.
  *
  * Usage:
- *   node tools/verify-speedrun.js current
- *   node tools/verify-speedrun.js current path/to/local/snake.js
+ *   node tools/verify-speedrun.js 13
+ *   node tools/verify-speedrun.js 13 path/to/local/snake.js
  */
 
 const fs = require("fs");
@@ -27,7 +27,7 @@ const LIBS = [
   "ResetKey",
 ];
 
-const version = process.argv[2] || "current";
+const version = process.argv[2] || "13";
 const localPath = process.argv[3];
 const snakeUrl = `https://googlesnakemods.com/v/${version}/snake.js`;
 
@@ -211,7 +211,7 @@ function installBrowserStubs() {
   global.window = global;
   global.self = global;
   global.navigator = { userAgent: "node-verify" };
-  global.location = { href: "https://googlesnakemods.com/v/current/" };
+  global.location = { href: "https://googlesnakemods.com/v/13/" };
   global.Image = class Image {
     constructor() {
       this.src = "";

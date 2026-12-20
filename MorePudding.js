@@ -11736,7 +11736,7 @@ if(window.NepDebug){
   minesDefinition_Origin = code.match(/this\.[a-zA-Z0-9_$]{1,8}=new [a-zA-Z0-9_$]{1,8}\(this.[a-zA-Z0-9_$]{1,8},"snake_arcade\/mine\.png\",10,this\.[a-zA-Z0-9_$]{1,8},"snake_arcade\/pixel\/px_mine\.png\"\)/g)[0]
 
   window.minesDefined = minesDefinition_Origin.split('=')[0].split('.')[1]
-  window.minesEmptySrc = 'https://i.postimg.cc/LhKWc2Wb/Empty.png'
+  window.minesEmptySrc = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAABhmlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw0AcxV9TpaIVQQuKOGSoThZEpQguUsUiWChthVYdTC79giYNSYqLo+BacPBjserg4qyrg6sgCH6AuLo4KbpIif9LCi1iPTjux7t7j7t3gFArMdXsmABUzTIS0YiYzqyKvlf0YBD9CGNWYqYeSy6m0HZ83cPD17sQz2p/7s/Rq2RNBnhE4jmmGxbxBnF409I57xMHWEFSiM+Jxw26IPEj12WX3zjnHRZ4ZsBIJeaJA8RivoXlFmYFQyWeJg4qqkb5QtplhfMWZ7VUYY178hf6s9pKkus0RxDFEmKIQ4SMCooowUKIVo0UEwnaj7TxDzv+OLlkchXByLGAMlRIjh/8D353a+amJt0kfwTofLHtj1HAtwvUq7b9fWzb9RPA+wxcaU1/uQbMfJJebWrBI6BvG7i4bmryHnC5Aww96ZIhOZKXppDLAe9n9E0ZYOAW6F5ze2vs4/QBSFFXyzfAwSEwlqfs9Tbv7mrt7d8zjf5+AC37cvLA+Sj8AAAABmJLR0QA5AADAAO/WDWDAAAACXBIWXMAAC4jAAAuIwF4pT92AAAAB3RJTUUH5wsXEjcmICONegAAABl0RVh0Q29tbWVudABDcmVhdGVkIHdpdGggR0lNUFeBDhcAAAAMSURBVAjXY2CgEwAAAGkAAcAd8vgAAAAASUVORK5CYII='
   minesDefinition_NewCode = `${minesDefinition_Origin};
     window.MinesRef=this;
     window.DefaultMines=${minesDefinition_Origin}

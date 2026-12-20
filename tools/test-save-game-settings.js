@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Unit/integration checks for Save Game Settings restore.
- * 1) SettingsSaver.alterCode patches current snake.js
+ * 1) SettingsSaver.alterCode patches v13 snake.js
  * 2) Mock p7/menu proves puddingMenuSelect writes settings + classes
  * 3) applySavedGameSettingsOnce opens gear, applies snap, clicks back
  */
@@ -13,7 +13,7 @@ const https = require("https");
 const os = require("os");
 
 const ROOT = path.resolve(__dirname, "..");
-const SNAKE_CACHE = path.join(os.tmpdir(), "snake_current.js");
+const SNAKE_CACHE = path.join(os.tmpdir(), "snake_13.js");
 
 function fetchText(url) {
   return new Promise((resolve, reject) => {
@@ -39,7 +39,7 @@ async function loadSnake() {
   if (fs.existsSync(SNAKE_CACHE) && fs.statSync(SNAKE_CACHE).size > 10000) {
     return fs.readFileSync(SNAKE_CACHE, "utf8");
   }
-  const code = await fetchText("https://googlesnakemods.com/v/current/snake.js");
+  const code = await fetchText("https://googlesnakemods.com/v/13/snake.js");
   fs.writeFileSync(SNAKE_CACHE, code);
   return code;
 }
@@ -111,9 +111,9 @@ async function main() {
   // SettingsSaver.alterCode also patches reset/stop — those may or may not match; isolate menu patches
   const menuSelectRegex =
     /([a-zA-Z0-9_$]{1,8})=function\(a,b,c,d=-1\)\{d=d!==-1\?d:([a-zA-Z0-9_$]{1,8})\(a,b\);for\(var e=0;e<b\.children\.length/;
-  assert(menuSelectRegex.test(code), "p7 regex must match current snake.js");
+  assert(menuSelectRegex.test(code), "p7 regex must match v13 snake.js");
   const openSettingsRegex = /([a-zA-Z0-9_$]{1,8})\(\)\{var a=this\.menu;a\.oa="settings";/;
-  assert(openSettingsRegex.test(code), "Ec open-settings regex must match current snake.js");
+  assert(openSettingsRegex.test(code), "Ec open-settings regex must match v13 snake.js");
 
   // Run full alterCode (reset/stop may throw via catchError+assertReplace — wrap)
   sandbox.window.SettingsSaver = sandbox.SettingsSaver || sandbox.window.SettingsSaver;

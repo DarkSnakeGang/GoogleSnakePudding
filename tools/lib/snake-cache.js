@@ -4,8 +4,8 @@ const os = require("os");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const SNAKE_URL = "https://googlesnakemods.com/v/current/snake.js";
-const SNAKE_CACHE = path.join(os.tmpdir(), "snake_current.js");
+const SNAKE_URL = "https://googlesnakemods.com/v/13/snake.js";
+const SNAKE_CACHE = path.join(os.tmpdir(), "snake_13.js");
 const CACHE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 
 async function loadSnake({ refresh = false } = {}) {

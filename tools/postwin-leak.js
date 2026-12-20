@@ -36,7 +36,7 @@ const { PRESETS } = require("./lib/synthetic-store.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const RESULTS_DIR = path.join(__dirname, ".postwin-results");
-const GAME_URL = "https://googlesnakemods.com/v/current/";
+const GAME_URL = "https://googlesnakemods.com/v/13/";
 const MOD_URL_RE = /^https:\/\/raw\.githubusercontent\.com\/DarkSnakeGang\/GoogleSnakePudding\/main\/([A-Za-z]+)\.js/;
 
 // ---------------- args ----------------
