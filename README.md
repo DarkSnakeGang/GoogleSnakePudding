@@ -2,7 +2,7 @@
 
 Pudding Mod is a visual and quality-of-life mod for Google Snake speedrunning. Play it on [googlesnakemods.com](https://googlesnakemods.com) by selecting **Pudding Mod**, or load `PuddingMod.js` through the Tampermonkey mod loader on Search / FBX.
 
-This repository also ships Speedrun Mod and a few combo loaders. Game settings and Pudding toggles live in `localStorage` (`PuddingSettings`). `StorageVersion: 1` keeps those saves usable when switching between v11, v12, and v/current in the same browser.
+This repository also ships Speedrun Mod and a few combo loaders. Game settings and Pudding toggles live in `localStorage` (`PuddingSettings`). `StorageVersion: 1` keeps those saves usable when switching between v11, v12, and v13 in the same browser.
 
 ![Pudding Mod showcase](docs/pudding-mod-showcase.png)
 
@@ -39,7 +39,8 @@ Each branch is a Pudding build for one Google Snake dump. `mod-info.json` on the
 | 10 | `v10` | `https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v10/PuddingMod.js` |
 | 11 | `v11` | `https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v11/PuddingMod.js` |
 | 12 | `v12` | `https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v12/PuddingMod.js` |
-| 13 (`v/current`) | `main` | `https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/main/PuddingMod.js` |
+| 13 | `main` | `https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/main/PuddingMod.js` |
+| 14 (`v/current`) | `v14` | `https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v14/PuddingMod.js` |
 
 Other branches that are not wired as official version dumps: `chess`, `early_access`, `fetch_wall_pattern`.
 
@@ -49,7 +50,7 @@ Older branches do not include later libraries. v11 has no GraphicsMix, CustomBow
 
 ## Pudding Mod (`main`, game v13)
 
-Current target is **v13** at [googlesnakemods.com/v/current/](https://googlesnakemods.com/v/current/). Features below are what `main` ships.
+Current target is **v13** at [googlesnakemods.com/v/13/](https://googlesnakemods.com/v/13/). Features below are what `main` ships.
 
 ### BootstrapMenu
 
@@ -163,7 +164,7 @@ Shared helpers used while patching `snake.js` (`assertReplace`, image UI helpers
 
 ## Speedrun Mod
 
-`SpeedrunMod.js` on `main` is a minimal bundle for runners who want timing and stats without the full Pudding surface. It targets the same **v13** game as Pudding Mod (`googlesnakemods.com/v/current/`). Libraries: Core, Theme, SpeedrunCss, ModeRegistry, TimeKeeper, SpeedInfo, TopBar, FpsCounter, ResetKey.
+`SpeedrunMod.js` on `main` is a minimal bundle for runners who want timing and stats without the full Pudding surface. It targets the same **v13** game as Pudding Mod (`googlesnakemods.com/v/13/`). Libraries: Core, Theme, SpeedrunCss, ModeRegistry, TimeKeeper, SpeedInfo, TopBar, FpsCounter, ResetKey.
 
 Speed Info (with TimeKeeper PB/attempt tracking and FastSnakeStats WR fetching), Top Bar icons, and the reset keybind are always available. The Speed Info panel uses the stripped Bootstrap stylesheet (`bootstrap-stripped.css` via `SpeedrunCss`) and includes **Top Bar Icons** and **Reset Key** controls at the bottom. Open **Details** in Speed Info for per-category stats plus **Track player** and **Show WR holders** (same options as Timer settings in Pudding Mod). Extra board themes from `Theme.js` appear in the native theme picker. Toggle Speed Info visibility via `PuddingSettings.SpeedInfo` in `localStorage`. Reset defaults to Shift and is stored in `localStorage.keybinds`.
 
@@ -188,9 +189,9 @@ python PuddingCombiner.py
 python SpeedrunModCombiner.py
 python MoreBuilder.py
 
-node tools/verify.js current
-node tools/verify-speedrun.js current
-node tools/verify.js path/to/snake.js
+node tools/verify.js 13
+node tools/verify-speedrun.js 13
+node tools/verify.js 13 path/to/snake.js
 ```
 
 Library sources are in `Libraries/`. Init files: `PuddingInit.js`, `SpeedrunModInit.js`, `MorePuddingInit.js`. Combiners overwrite the root bundles; commit those after a rebuild so GitHub raw URLs update.
