@@ -22,7 +22,7 @@ window.LevelEditorPudding.runCodeBefore = function() {
         req.send();
       }
 
-    loadAndRunCodeSynchronous('https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/main/PuddingMod.js');
+    loadAndRunCodeSynchronous('https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v14/PuddingMod.js');
     loadAndRunCodeSynchronous('https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakeLevelEditor/main/modloadercode.js');
 
     console.log("Enabling Pudding Mod");

@@ -414,6 +414,9 @@ function runStage(name, fn, code) {
   currentLib = name;
   const beforeMisses = misses.length;
   process.stdout.write(`... running ${name}\n`);
+  const quietLog = console.log;
+  // Core.alterCode dumps snake.js when it sees loaded_; keep verifier output readable.
+  console.log = () => {};
   try {
     const next = fn(code);
     const newMisses = misses.length - beforeMisses;
@@ -443,6 +446,8 @@ function runStage(name, fn, code) {
     process.stderr.write(`ERROR ${name}: ${e.message}\n`);
     if (e.stack) process.stderr.write(`       ${e.stack.split("\n").slice(0, 3).join(" | ")}\n`);
     return { code, failed: true };
+  } finally {
+    console.log = quietLog;
   }
 }
 
@@ -474,14 +479,15 @@ async function main() {
     ["VisibilityMod.runCodeBefore", () => window.VisibilityModCode.runCodeBefore()],
     ["MoreMenu.runCodeBefore", () => window.moreMenu.runCodeBefore()],
   ]) {
+    const quiet = console.log;
+    console.log = () => {};
     try {
-      const quiet = console.log;
-      console.log = () => {};
       fn();
-      console.log = quiet;
       process.stdout.write(`OK    ${label}\n`);
     } catch (e) {
       process.stderr.write(`${label} warn: ${e.message}\n`);
+    } finally {
+      console.log = quiet;
     }
   }
 
@@ -532,6 +538,8 @@ async function main() {
   // Combined entrypoint as a final sanity check (on fresh fetch if earlier stages failed)
   if (!syntaxBreaks.length && !errors.length) {
     const fresh = await fetchText(snakeUrl);
+    // Staged Pudding already set this; a fresh dump must flatten again.
+    window.__snakeV14Flattened = false;
     runStage("MorePudding(combined)", (c) => window.MorePudding.alterSnakeCode(c), fresh);
   }
 

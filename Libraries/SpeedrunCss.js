@@ -3,7 +3,7 @@ window.SpeedrunCss = {};
 window.SpeedrunCss.make = function () {
     const cssUrl = window.NepDebug
         ? "http://127.0.0.1:5500/bootstrap-stripped.css"
-        : "https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/main/bootstrap-stripped.css";
+        : "https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v14/bootstrap-stripped.css";
 
     const xhr = new XMLHttpRequest();
 

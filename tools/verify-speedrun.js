@@ -306,6 +306,8 @@ async function main() {
     console.log(`Fetched (${snakeCode.length} chars)`);
   }
 
+  // Mirror SpeedrunModInit: flatten v14 line wraps, then the usual $ escapes.
+  snakeCode = snakeCode.replace(/([\w$]?)\n(?!\/\/)(?=([\w$]?))/g, (m, a, b) => (a && b ? a + " " : a));
   snakeCode = snakeCode.replaceAll(/\$\$/gm, "doubleD");
   snakeCode = snakeCode.replaceAll(/\$\&/gm, "$ &");
 

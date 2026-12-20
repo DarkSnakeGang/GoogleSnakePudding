@@ -35,13 +35,19 @@ function fetchText(url) {
   });
 }
 
+function flattenV14(snakeCode) {
+  return snakeCode.replace(/([\w$]?)\n(?!\/\/)(?=([\w$]?))/g, (m, a, b) => (a && b ? a + " " : a));
+}
+
 async function loadSnake() {
+  let code;
   if (fs.existsSync(SNAKE_CACHE) && fs.statSync(SNAKE_CACHE).size > 10000) {
-    return fs.readFileSync(SNAKE_CACHE, "utf8");
+    code = fs.readFileSync(SNAKE_CACHE, "utf8");
+  } else {
+    code = await fetchText("https://googlesnakemods.com/v/current/snake.js");
+    fs.writeFileSync(SNAKE_CACHE, code);
   }
-  const code = await fetchText("https://googlesnakemods.com/v/current/snake.js");
-  fs.writeFileSync(SNAKE_CACHE, code);
-  return code;
+  return flattenV14(code);
 }
 
 function assert(cond, msg) {
@@ -112,7 +118,7 @@ async function main() {
   const menuSelectRegex =
     /([a-zA-Z0-9_$]{1,8})=function\(a,b,c,d=-1\)\{d=d!==-1\?d:([a-zA-Z0-9_$]{1,8})\(a,b\);for\(var e=0;e<b\.children\.length/;
   assert(menuSelectRegex.test(code), "p7 regex must match current snake.js");
-  const openSettingsRegex = /([a-zA-Z0-9_$]{1,8})\(\)\{var a=this\.menu;a\.oa="settings";/;
+  const openSettingsRegex = /([a-zA-Z0-9_$]{1,8})\(\)\{var a=this\.menu;a\.wa="settings";/;
   assert(openSettingsRegex.test(code), "Ec open-settings regex must match current snake.js");
 
   // Run full alterCode (reset/stop may throw via catchError+assertReplace — wrap)
@@ -175,7 +181,7 @@ async function main() {
         },
       },
     },
-    oa: "score",
+    wa: "score",
   };
 
   // Fake Google p7
@@ -218,7 +224,7 @@ async function main() {
   const gear = {
     click() {
       gearClicks++;
-      menu.oa = "settings";
+      menu.wa = "settings";
       win._puddingSnakeMenu = menu;
       // Ec calls p7 for each row
       for (const id of Object.keys(rows)) {
@@ -231,7 +237,7 @@ async function main() {
   const back = {
     click() {
       backClicks++;
-      menu.oa = "score";
+      menu.wa = "score";
     },
   };
 
@@ -324,7 +330,7 @@ async function main() {
         assert(settingsObj.Kb === 4, "applied color");
         assert(settingsObj.Eb === 5, "applied apple");
         assert(backClicks === 1, "back clicked once, got " + backClicks);
-        assert(menu.oa === "score", "returned to score/main");
+        assert(menu.wa === "score", "returned to score/main");
         assert(w._puddingGameSettingsApplied === true, "marked applied");
         resolve();
       } catch (e) {
@@ -360,12 +366,12 @@ async function main() {
     );
     altered = altered.replace(
       openSettingsRegex,
-      `$1(){var a=this.menu;window._puddingSnakeMenu=a;a.oa="settings";`
+      `$1(){var a=this.menu;window._puddingSnakeMenu=a;a.wa="settings";`
     );
     console.warn("full alterCode threw (reset/stop?), verified menu patches separately:", e.message);
   }
   assert(altered.includes("window._puddingSnakeP7"), "altered code exposes _puddingSnakeP7");
-  assert(altered.includes('window._puddingSnakeMenu=a;a.oa="settings"'), "altered Ec captures menu");
+  assert(altered.includes('window._puddingSnakeMenu=a;a.wa="settings"'), "altered Ec captures menu");
 
   console.log("OK: Save Game Settings tests passed");
 }

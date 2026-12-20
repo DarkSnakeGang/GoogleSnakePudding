@@ -29,6 +29,7 @@ BRANCH_VERSION = {
     "v11": 11,
     "v12": 12,
     "main": 13,
+    "v14": 14,
 }
 
 # Exact indicator assignments only (not "Pudding Mod - Google Test Version")

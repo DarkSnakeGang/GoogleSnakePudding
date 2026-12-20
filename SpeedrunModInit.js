@@ -76,6 +76,7 @@ window.SpeedrunMod.runCodeBefore = function () {
     if (typeof settings.ShowWrHolders !== "boolean") settings.ShowWrHolders = true;
     if (typeof settings.TrackedPlayerName !== "string") settings.TrackedPlayerName = "";
     if (typeof settings.FpsCounter !== "boolean") settings.FpsCounter = false;
+    if (typeof settings.SessionPbs !== "boolean") settings.SessionPbs = false;
     return settings;
   };
 
@@ -104,7 +105,7 @@ window.SpeedrunMod.runCodeBefore = function () {
 
   libUrlPrefix = window.NepDebug
     ? "http://127.0.0.1:5500/Libraries/"
-    : "https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/main/Libraries/";
+    : "https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v14/Libraries/";
   window.Libraries.forEach((LibName) => {
     console.log("Loading library: " + LibName);
     try {
@@ -156,7 +157,7 @@ window.SpeedrunMod.runCodeAfter = function () {
   let modIndicator = document.createElement("div");
   modIndicator.style =
     "position:absolute;font-family:Roboto,Arial,sans-serif;color:white;font-size:14px;padding-top:4px;padding-left:30px;user-select: none;";
-  modIndicator.textContent = "Speedrun Mod v13";
+  modIndicator.textContent = "Speedrun Mod v14";
   let canvasNode = document.getElementsByClassName("jNB0Ic")[0];
   document.getElementsByClassName("EjCLSb")[0].insertBefore(modIndicator, canvasNode);
 
