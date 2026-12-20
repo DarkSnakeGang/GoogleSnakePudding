@@ -360,8 +360,14 @@ function installBrowserStubs() {
   };
 }
 
+function flattenV14(snakeCode) {
+  // Mirror PuddingInit / SpeedrunModInit: v14 wraps lines differently, patches expect one-line code.
+  return snakeCode.replace(/([\w$]?)\n(?!\/\/)(?=([\w$]?))/g, (m, a, b) => (a && b ? a + " " : a));
+}
+
 function preprocess(snakeCode) {
   // Mirror PuddingInit preprocessing
+  snakeCode = flattenV14(snakeCode);
   snakeCode = snakeCode.replaceAll(/\$\$/gm, "doubleD");
   return snakeCode.replaceAll(/\$\&/gm, "$ &");
 }
@@ -494,7 +500,7 @@ async function main() {
   process.exit(misses.length || errors.length || syntaxBreaks.length ? 1 : 0);
 }
 
-module.exports = { LIBS, misses, errors, syntaxBreaks, fetchText, installBrowserStubs, preprocess, applyChain };
+module.exports = { LIBS, misses, errors, syntaxBreaks, fetchText, installBrowserStubs, flattenV14, preprocess, applyChain };
 
 if (require.main === module) {
   main().catch((e) => {

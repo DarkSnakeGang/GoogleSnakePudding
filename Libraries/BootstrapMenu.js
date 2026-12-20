@@ -81,7 +81,7 @@ window.BootstrapMenu.make = function () {
 
         const css_stripped = window.NepDebug
             ? "http://127.0.0.1:5500/bootstrap-stripped.css"
-            : 'https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/main/bootstrap-stripped.css';
+            : 'https://raw.githubusercontent.com/DarkSnakeGang/GoogleSnakePudding/v14/bootstrap-stripped.css';
 
         const xhr = new XMLHttpRequest();
 
@@ -263,6 +263,10 @@ window.BootstrapMenu.make = function () {
     <label class="form-check-label" for="OldTimeKeeperFormat">Old TimeKeeper format</label>
   </div>
   <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="SessionPbs">
+    <label class="form-check-label" for="SessionPbs">Session PBs</label>
+  </div>
+  <div class="form-check form-switch">
     <input class="form-check-input" type="checkbox" role="switch" id="ShowSplitPanel">
     <label class="form-check-label" for="ShowSplitPanel">Show Split Panel</label>
   </div>
@@ -372,6 +376,10 @@ window.BootstrapMenu.make = function () {
                     window.timeKeeper.refreshSpeedInfo();
                 }
             });
+        }
+
+        if (window.timeKeeper && typeof window.timeKeeper.bindSessionPbCheckbox === "function") {
+            window.timeKeeper.bindSessionPbCheckbox(document.getElementById("SessionPbs"));
         }
 
         skull_checkbox = document.getElementById("SkullPoisonFruit");

@@ -58,13 +58,17 @@ function findTick(code) {
   return i < 0 ? null : blockAt(code, i);
 }
 
-// Frame callback: `Zw(a){if(this.yb&&!this.closed){var b=this.wb.update(a);this.render(...`
+// Frame callback. v13: `Zw(a){if(this.yb&&!this.closed){var b=this.wb.update(a);this.render(...`
+// v14: `Jy(a){if(this.yb&&!this.closed){var b=this.ub.hb;... b=this.ub.update(a);...`
 function findFrame(code) {
-  const re = new RegExp(`(${ID})\\(a\\)\\{if\\(this\\.${ID}&&!this\\.closed\\)\\{var b=this\\.(${ID})\\.update\\(a\\)`);
+  const re = new RegExp(`(${ID})\\(a\\)\\{if\\(this\\.${ID}&&!this\\.closed\\)\\{`);
   const m = re.exec(code);
   if (!m) return null;
   const blk = blockAt(code, m.index);
-  return { ...blk, name: m[1], engineField: m[2] };
+  if (!blk) return null;
+  const upd = new RegExp(`this\\.(${ID})\\.update\\(a\\)`).exec(blk.text);
+  if (!upd) return null;
+  return { ...blk, name: m[1], engineField: upd[1] };
 }
 
 // Engine update(a): contains the fixed-step catch-up loop that calls tick().
